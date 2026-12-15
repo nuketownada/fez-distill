@@ -23,11 +23,11 @@
         "sdl-src": "sdl-src"
       },
       "locked": {
-        "lastModified": 1797318844,
-        "narHash": "sha256-jMuLbElywMIAZyeUMwtQ/aAPCs4X27xdz8zMc+igCdE=",
+        "lastModified": 1797324023,
+        "narHash": "sha256-FeMq55r6W0+TtlS+Lq0k0I/0ivtbItryfBBHaqjhRsg=",
         "owner": "nuketownada",
         "repo": "fez-xr",
-        "rev": "5340005894f41103411dce1d10fd85e45feb2d7f",
+        "rev": "5f72bdcd173395a0c1c0117760e2205d29bfe5d0",
         "type": "github"
       },
       "original": {

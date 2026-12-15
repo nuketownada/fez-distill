@@ -15,6 +15,7 @@ import judge  # noqa: E402
 import patchwriter  # noqa: E402
 import pilot  # noqa: E402
 import review  # noqa: E402
+import dataset  # noqa: E402
 
 fails = 0
 
@@ -77,7 +78,7 @@ with tempfile.TemporaryDirectory() as out:
     check(len(examples) == 3 and run.kept == 3, "the three kept lines are the examples")
     first, second, third = examples
     check([m["role"] for m in first["messages"]] == ["system", "user", "assistant"]
-          and first["messages"][0]["content"] == patchwriter.INSTRUCTIONS, "each example: the instructions, without the manual")
+          and first["messages"][0]["content"] == patchwriter.system_text(""), "each example: the instructions, without the manual")
     check(first["messages"][1]["content"] == patchwriter.request_text("turn the filter down a lot", patchwriter.BLANK, 0),
           "the request exactly as the headset words it")
     check("reg CUTOFF 7000" in second["messages"][1]["content"], "the next line starts from the patch the last one left")
@@ -95,6 +96,13 @@ with tempfile.TemporaryDirectory() as out:
     check(seen[3]["reason"] == "No wobble." and seen[4]["changes"] == "reg CUTOFF 20000\n", "a turned-down answer's changes and reason")
     page = open(review.write_review(out)).read()
     check(page.count("Your view:") == 5 and "turned down" in page and "What FEZ played:" in page, "review.md shows each one")
+
+    # dataset: the kept examples, split by whole scripts (one script here: all of it to train on)
+    pilot.summary(run)
+    made = os.path.join(out, "training")
+    check(dataset.build([out], made) == (3, 0), "three examples to train on, none to validate with from one script")
+    check(open(os.path.join(made, "train.jsonl")).read().count("\n") == 3 and "3 examples" in open(os.path.join(made, "dataset.md")).read(),
+          "written, with what went in")
 
 # judge.account: what FEZ played, in words
 before = patchwriter.play(patchwriter.BLANK, "")

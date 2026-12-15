@@ -1,0 +1,40 @@
+# Supervised fine-tuning of Qwen3.6-35B-A3B on the training set (train.jsonl, validation.jsonl: distill/dataset.py), with
+# Baseten Loops' SFT recipe (the loops-cookbook). LoRA: small extra weights learnt beside the model's own, which stay as
+# they are; the adapter is what is downloaded and run on Signi (README.md here).
+#
+# Keys as in Baseten's SFT example (docs.baseten.co/examples/sft-tool-calling, read 15 Dec 2026); `uv run loops run --help`
+# lists every setting and its default. Not yet run: written before training access came (Josh asked for it on 15 Dec 2026).
+
+recipe = "sft"
+
+[model]
+base_model = "Qwen/Qwen3.6-35B-A3B"          # the model with a baseline on Signi (fez-xr's blocks/README.md)
+lora_rank = 32                               # Loops' default; alpha is fixed at 32, so the adapter is scaled by 32 / rank
+max_seq_len = 8192                           # our examples are about 2,000 to 2,500 tokens; Loops refuses a longer row
+renderer_chat_template_kwargs = { enable_thinking = false }   # the teacher's answers have no thinking, nor should its pupil's
+
+[data]
+train = "train.jsonl"
+validation = "validation.jsonl"
+
+[training]
+# About 100 examples: at a batch of 8 that is a dozen updates a pass, so three passes, a short warm-up (Baseten's example,
+# 10 warm-up steps at a batch of 16, is for a dataset far larger: here it would be the whole run), and Loops' default rate.
+epochs = 3
+batch_size = 8
+learning_rate = 1e-4
+lr_schedule = "cosine"
+warmup_steps = 2
+max_steps = 0                                # no limit: all the passes
+
+[eval]
+every_steps = 4                              # the validation loss, before the first update and every 4 after
+
+[compute]
+scope = "serverless"                         # billed by the token: under a dollar a pass at Baseten's prices (Dec 2026)
+
+[output]
+run_name = "fez-qwen3.6-35b-a3b"
+trainer_checkpoint_every = 12
+sampler_checkpoint_every = 0
+checkpoint_ttl_seconds = 0                   # keep the checkpoints: one is to be downloaded

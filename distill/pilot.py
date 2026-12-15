@@ -52,7 +52,7 @@ def taken(result):
 def example(line, patch, chosen, result):
     """A training example: the system prompt (fez-xr's instructions, without the manual: the trained model is to know FEZ
     itself), the request exactly as the headset words it, and the teacher's answer as it wrote it."""
-    return {"messages": [{"role": "system", "content": patchwriter.INSTRUCTIONS},
+    return {"messages": [{"role": "system", "content": patchwriter.system_text("")},
                          {"role": "user", "content": patchwriter.request_text(line, patch, chosen)},
                          {"role": "assistant", "content": result["answer"]}]}
 
@@ -141,7 +141,7 @@ def summary(run):
     lines += [f"| {k} | ${v:.2f} | {run.seconds[k] / 60:.1f} min |" for k, v in run.spent.items()]
     with open(os.path.join(run.out, "summary.md"), "w") as f:
         f.write("\n".join(lines) + "\n")
-    print("\n".join(lines))
+    return "\n".join(lines)
 
 
 def main():
@@ -159,7 +159,7 @@ def main():
             break
         play_script(run, client, themes.theme(n, all_starts), manual)
         print(f"theme {n}: {run.kept} kept so far, ${sum(run.spent.values()):.2f} spent", flush=True)
-    summary(run)
+    print(summary(run))
 
 
 if __name__ == "__main__":

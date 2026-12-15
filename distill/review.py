@@ -5,7 +5,8 @@
 The verdict has only been seen to turn down answers that were wrong; how often it lets a wrong one through is for a person to
 find out, by reading what was kept (Claude does not judge the examples: CLAUDE.md). review.md shows, for every answer the
 verdict saw, kept or not: what the player said, the changes, what FEZ played with them (in words, as the verdict was shown it),
-the verdict's reason, and the patch before, folded away.
+the verdict's reason, and the patch before, folded away. (What FEZ played is judge.account as it is now, which may show more
+than the verdict was shown when the run was made: the pilot's verdicts did not see what the code set as it played.)
 
 items() rebuilds each answer's setting from a run's files: the patch each line started from is the script's start patch, then
 the patch each kept answer left, as pilot.py went. rejudge.py uses it too.
@@ -63,7 +64,9 @@ def items(directory):
 def write_review(directory):
     parts = [f"# Review of {os.path.basename(os.path.normpath(directory))}", "",
              "Every answer the verdict saw, kept or turned down. For each: is it what the player asked for? Mark it right, "
-             "wrong or unsure on the line provided; a wrong one marked kept is the verdict letting a mistake through.", ""]
+             "wrong or unsure on the line provided; a wrong one marked kept is the verdict letting a mistake through. What FEZ "
+             "played is described as the code describes it now, which for runs before 15 Dec 2026 is more than the verdict saw "
+             "(it was not shown what the code set as it played).", ""]
     for n, item in enumerate(items(directory), 1):
         before = patchwriter.play(item["patch"], "")
         played = patchwriter.play(item["patch"], item["changes"] or "")

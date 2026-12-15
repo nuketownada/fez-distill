@@ -1,6 +1,6 @@
 # Review of pilot-2026-12-15
 
-Every answer the verdict saw, kept or turned down. For each: is it what the player asked for? Mark it right, wrong or unsure on the line provided; a wrong one marked kept is the verdict letting a mistake through.
+Every answer the verdict saw, kept or turned down. For each: is it what the player asked for? Mark it right, wrong or unsure on the line provided; a wrong one marked kept is the verdict letting a mistake through. What FEZ played is described as the code describes it now, which for runs before 15 Dec 2026 is more than the verdict saw (it was not shown what the code set as it played).
 
 ## 1. script 0, line 1: kept
 
@@ -21,6 +21,7 @@ What FEZ played:
 
     Pulsers running: none.
     Main voice: no notes in 32 seconds.
+    Set by the code as it played, as they ended: CUTOFF 12000 to 6500, CXBLEND 0 to 1200, LPG 0 to 32767, PITCH 15360 to 11520.
 
 The verdict: The patch auto-runs block 0, tunes a nearly sine A2 with a dark cutoff, and holds the lowpass gate fully open for a sustained drone without needing any played notes.
 
@@ -363,6 +364,8 @@ What FEZ played:
     Mod voice, at each beat of P0: C2 C2 C2 C2 C2 C2 C2 C2 C2 C2 C2 C2.
     Routes: LZX to NZTONE +8224, LFO to MDLVL +16223.
     Settings changed: GLVL0 4288 to 1200, GLVL1 28672 to 6000, GLVL2 20480 to 4500, GLVL3 24256 to 5500, MIXCX 12288 to 24576.
+    Set by the code as it played, as they ended: S0 7 to 10, S1 12288 to 13568.
+    Moving as it played: CABIT, CACOUNT, CADENS, CAROW, GPOS3, PITCH.
 
 The verdict: The grain pings are reduced to faint background levels without disappearing, while doubling MIXCX brings the cellular-automaton melody clearly forward.
 
@@ -472,6 +475,8 @@ What FEZ played:
     Mod voice, at each beat of P0: C2 C2 C2 C2 C2 C2 C2 C2 C2 C2 C2 C2.
     Routes: LZX to NZTONE +8224, LFO to MDLVL +16223.
     Settings changed: S1 13568 to 12288.
+    Set by the code as it played, as they ended: S0 10 to 4.
+    Moving as it played: CABIT, CACOUNT, CADENS, CAROW, GPOS3, PITCH.
 
 The verdict: The root is now fixed at C3, and the observed C3, F3, and A#3 (B♭3) notes all belong to C minor pentatonic, with the rest of the patch unchanged.
 
@@ -581,6 +586,7 @@ What FEZ played:
     Main voice: 20 notes in 32 seconds, from D#3 to A#4; first notes D#3 C4 D#3 D#3 A#4 D#3 C4 C4 C4 F4 D#3 C4; most played D#3 x9, C4 x6, A#4 x3, F4 x2.
     Mod voice, at each beat of P0: C2 C2 C2 C2 C2 C2 C2 C2 C2 C2 C2 C2.
     Routes: LZX to NZTONE +8224, LFO to MDLVL +16223.
+    Moving as it played: CABIT, CACOUNT, CADENS, CAROW, GPOS3, PITCH.
 
 The verdict: The living-cell row now selects colour-10 scale degrees 0–9, so cell births still control timing while the notes stay in C minor pentatonic across roughly two octaves, and the rest of the patch is unchanged.
 
@@ -687,6 +693,8 @@ What FEZ played:
     Mod voice, at each beat of P0: C2 C2 C2 C2 C2 C2 C2 C2 C2 C2 C2 C2.
     Routes: LZX to NZTONE +8224, LFO to MDLVL +16223.
     Settings changed: PRATE0 290 to 145.
+    Set by the code as it played, as they ended: S0 4 to 13.
+    Moving as it played: CABIT, CACOUNT, CADENS, CAROW, GPOS3, PITCH.
 
 The verdict: Halving pulser 0 from 290 to 145 pulses per minute slows the cellular automaton—and its irregular, birth-triggered phrases—to roughly half speed without changing anything else.
 
@@ -795,6 +803,7 @@ What FEZ played:
     Mod voice, at each beat of P0: C2 C2 C2 C2 C2 C2 C2 C2 C2 C2 C2 C2.
     Routes: LZX to NZTONE +8224, LFO to MDLVL +16223.
     Settings changed: ATK 9541 to 14000, CUTOFF 24288 to 18000, REL 25256 to 28500.
+    Moving as it played: CABIT, CACOUNT, CADENS, CAROW, GPOS3, PITCH.
 
 The verdict: The higher ATK softens the attacks, the lower CUTOFF gives a darker, rounder tone, and the higher REL extends the fade, while the notes and timing remain unchanged.
 
@@ -903,6 +912,8 @@ What FEZ played:
     Mod voice, at each beat of P0: C2 C2 C2 C2 C2 C2 C2 C2 C2 C2 C2 C2.
     Routes: LZX to NZTONE +8224, LFO to MDLVL +16223.
     Settings changed: DLYIN 32767 to 18000, DLYLP 20973 to 12000, DLYTIME 9007 to 16000.
+    Set by the code as it played, as they ended: S0 13 to 8.
+    Moving as it played: CABIT, CACOUNT, CADENS, CAROW, GPOS3, PITCH.
 
 The verdict: The longer DLYTIME stretches the echo, the lower DLYLP makes successive repeats darker, and reducing DLYIN from full to 18000 feeds in new notes gently without changing the patch’s notes or timing.
 
@@ -1013,6 +1024,8 @@ What FEZ played:
     Mod voice, at each beat of P0: C2 C2 C2 C2 C2 C2 C2 C2 C2 C2 C2 C2.
     Routes: LZX to NZTONE +8224, LFO to MDLVL +16223, LFO to CUTOFF +9000.
     Settings changed: LFORATE 6258 to 1000, SPRDEC 24192 to 27000, SPRMIX 8064 to 14000, SPRWID 16384 to 32767.
+    Set by the code as it played, as they ended: S0 8 to 13.
+    Moving as it played: CABIT, CACOUNT, CADENS, CAROW, GPOS3, PITCH.
 
 The verdict: The Fezverb is now wider, wetter and longer, the new very slow LFO route gently sweeps the cutoff for a brightness swell, and the cellular automaton and its note-generating blocks are left to wander unchanged.
 
@@ -1136,6 +1149,8 @@ What FEZ played:
     Main voice: 29 notes in 32 seconds, from C2 to C3; first notes C2 C2 C3 C2 D#2 G2 C2 A#2 C2 C2 C3 A2; most played C2 x12, C3 x4, D#2 x4, G2 x4, A#2 x3, A2 x2.
     Routes: ENV to CUTOFF +5000, ENV to FOLD +2500.
     Settings changed: ATK 202 to 7000, DLYFB 12000 to 16000, DLYMIX 5000 to 9000, DLYTIME 345 to 1800, FOLD 18000 to 2500, PRATE0 450 to 110, PRATE1 20 to 10.
+    Set by the code as it played, as they ended: S11 0 to 7.
+    Moving as it played: CUTOFF, PITCH, REL.
 
 The verdict: The much slower pace, softened attack, reduced filter/FM-style bite, longer releases and more spacious delay preserve the line’s pattern and accents while making it soft, unhurried and curious.
 
@@ -1220,6 +1235,7 @@ What FEZ played:
     Main voice: 29 notes in 32 seconds, from C5 to C6; first notes C5 C5 C6 G5 D#5 G5 C5 A#5 C5 C5 C6 A5; most played C5 x11, G5 x5, C6 x4, D#5 x4, A#5 x3, A5 x2.
     Routes: ENV to CUTOFF +5000, ENV to FOLD +2500.
     Settings changed: ATK 7000 to 9000, DLYFB 16000 to 20000, DLYMIX 9000 to 11000, FMAMT 0 to 8500, FOLD 2500 to 1500, MDPITCH 15360 to 23040, MDTRACK 0 to 32767, SPRMIX 0 to 8000.
+    Moving as it played: CUTOFF, PITCH, REL.
 
 The verdict: It moves the pattern up three octaves into a C5–C6 bell register, softens the strike, reduces fold, and adds inharmonic FM with longer releases and more delay/reverb for a gentle, shimmering fade.
 
@@ -1303,6 +1319,7 @@ What FEZ played:
     Main voice: 29 notes in 32 seconds, from C4 to C4; first notes C4 C4 C4 C4 C4 C4 C4 C4 C4 C4 C4 C4; most played C4 x29.
     Routes: ENV to CUTOFF +5000, ENV to FOLD +2500, LZX to PITCH +6000.
     Settings changed: PITCH 19200 to 15360, QON 0 to 1, QSCALE 0 to 18.
+    Moving as it played: CUTOFF, REL.
 
 The verdict: The Lorenz modulation produces no audible pitch movement—all 29 notes are C4—so there is no wandering melody, and pulser 1 now mutates pattern data that nothing reads.
 
@@ -1392,6 +1409,7 @@ What FEZ played:
     Main voice: 29 notes in 32 seconds, from C4 to C4; first notes C4 C4 C4 C4 C4 C4 C4 C4 C4 C4 C4 C4; most played C4 x29.
     Routes: ENV to CUTOFF +5000, ENV to FOLD +2500, LZX to PITCH +12000.
     Settings changed: QON 0 to 1, QROOT 15360 to 12288, QSCALE 0 to 18.
+    Moving as it played: CUTOFF, REL.
 
 The verdict: The old pattern is gone, but all 29 notes remain C4 on the same fixed pulser, so the Lorenz route produces no audible pitch movement and no smooth, wandering melody results.
 
@@ -1484,6 +1502,7 @@ What FEZ played:
     Main voice: 32 notes in 32 seconds, from C4 to A4; first notes C4 E4 G4 A4 G4 E4 C4 E4 G4 A4 G4 E4; most played E4 x11, G4 x10, C4 x6, A4 x5.
     Routes: ENV to CUTOFF +8000, CADENS to CUTOFF +12000, CADENS to FOLD +6000, ENV to MIXNZ +9000.
     Settings changed: CATRIG 1 to 4, SQ1 15872 to 16384, SQ2 16384 to 17152, SQ3 17152 to 17664, SQ4 17664 to 17152, SQ5 17152 to 16384, SQEN 255 to 63, SQLEN 8 to 6, SQPUL 0 to 2.
+    Moving as it played: CABIT, CACOUNT, CADENS, CAROW, FMAMT, PITCH, SQOUT, SQSTEP.
 
 The verdict: The scattered automaton-triggered notes are replaced by a regularly repeating six-note C-major-pentatonic tune, while the original splashy noise envelope and gentle density-driven timbral variation remain.
 
@@ -1553,6 +1572,7 @@ What FEZ played:
     Main voice: 16 notes in 32 seconds, from C4 to A4; first notes C4 E4 G4 A4 G4 E4 C4 E4 G4 A4 G4 E4; most played E4 x5, G4 x5, C4 x3, A4 x3.
     Routes: ENV to CUTOFF +8000, CADENS to CUTOFF +12000, CADENS to FOLD +6000, ENV to MIXNZ +9000.
     Settings changed: PRATE0 240 to 120, PRATE1 120 to 60.
+    Moving as it played: CABIT, CACOUNT, CADENS, CAROW, FMAMT, PITCH, SQOUT, SQSTEP.
 
 The verdict: Both the note clock and the automaton clock were halved together, preserving the same rising-and-falling melody and droplet character while creating longer gaps between notes, with the delay and reverb untouched.
 
@@ -1636,6 +1656,7 @@ What FEZ played:
     Main voice: 16 notes in 32 seconds, from C4 to A4; first notes C4 E4 G4 A4 G4 E4 C4 E4 G4 A4 G4 E4; most played E4 x5, G4 x5, C4 x3, A4 x3.
     Routes: ENV to CUTOFF +3500, CADENS to CUTOFF +12000, CADENS to FOLD +1500.
     Settings changed: ATK 67 to 3000, FOLD 8000 to 1200, REL 5000 to 24000.
+    Moving as it played: CABIT, CACOUNT, CADENS, CAROW, FMAMT, PITCH, SQOUT, SQSTEP.
 
 The verdict: The longer attack and release, reduced folding and FM, gentler filter envelope, and removed noise-splash route make the drops softer and rounder without changing their notes or timing.
 
@@ -1735,6 +1756,7 @@ What FEZ played:
     Pulsers running: P0 at 120 a minute, P1 at 60 a minute.
     Main voice: 16 notes in 32 seconds, from C4 to A4; first notes C4 E4 G4 A4 G4 E4 C4 E4 G4 A4 G4 E4; most played E4 x5, G4 x5, C4 x3, A4 x3.
     Routes: ENV to CUTOFF +3500, CADENS to CUTOFF +12000, CADENS to FOLD +1500.
+    Moving as it played: CABIT, CACOUNT, CADENS, CAROW, FMAMT, PITCH, SQOUT, SQSTEP.
 
 The verdict: It preserves the six-note melody and existing sound, changing at most one step to an in-scale, same-octave note every 24 sequencer clocks—four loops—so the tune drifts gradually as requested.
 
@@ -1833,6 +1855,7 @@ What FEZ played:
     Pulsers running: P0 at 120 a minute, P1 at 60 a minute.
     Main voice: 16 notes in 32 seconds, from C4 to A4; first notes C4 E4 G4 A4 G4 E4 C4 E4 G4 A4 G4 E4; most played E4 x5, G4 x5, C4 x3, A4 x3.
     Routes: ENV to CUTOFF +3500, CADENS to CUTOFF +12000, CADENS to FOLD +1500.
+    Moving as it played: CABIT, CACOUNT, CADENS, CAROW, FMAMT, PITCH, SQOUT, SQSTEP.
 
 The verdict: YES — the mutation range now spans C3–E5 instead of C4–A4, reaching both lower and higher while staying entirely within C major pentatonic, so every new note remains compatible with the existing melody.
 
@@ -1931,6 +1954,7 @@ What FEZ played:
     Main voice: 16 notes in 32 seconds, from C4 to A4; first notes C4 E4 G4 A4 G4 E4 C4 E4 G4 A4 G4 E4; most played E4 x5, G4 x5, C4 x3, A4 x3.
     Routes: ENV to CUTOFF +3500, CADENS to CUTOFF +12000, CADENS to FOLD +1500.
     Settings changed: DLYFB 14000 to 25000, DLYLP 24000 to 16000.
+    Moving as it played: CABIT, CACOUNT, CADENS, CAROW, FMAMT, PITCH, SQOUT, SQSTEP.
 
 The verdict: Raising DLYFB makes the repeats last longer, while lowering DLYLP removes more treble on each pass, so the echoes gradually darken behind the new notes.
 
@@ -2032,6 +2056,7 @@ What FEZ played:
     Mod voice, at each beat of P0: D#1 D#1 D#1 D#1 D#1 D#1 D#1 D#1 D#1 D#1 D#1 D#1.
     Routes: ENV to CUTOFF +3500, CADENS to CUTOFF +12000, CADENS to FOLD +1500.
     Settings changed: MDCUT 32767 to 12000, MDLVL 0 to 4000, MDPITCH 12296 to 6912.
+    Moving as it played: CABIT, CACOUNT, CADENS, CAROW, FMAMT, PITCH, SQOUT, SQSTEP.
 
 The verdict: It adds a steady, quiet D♯1 sine hum with gentle low-pass filtering, while the bell melody and its registers remain essentially unchanged.
 
@@ -2135,6 +2160,7 @@ What FEZ played:
     Mod voice, at each beat of P0: D#1 D#1 D#1 D#1 D#1 D#1 D#1 D#1 D#1 D#1 D#1 D#1.
     Routes: ENV to CUTOFF +3500, CADENS to CUTOFF +12000, CADENS to FOLD +1500, LFO to CUTOFF +3000.
     Settings changed: LFORATE 26802 to 6000, SPRDEC 20000 to 24000, SPRTONE 16384 to 26000, SPRTYPE 0 to 32767, SPRWID 0 to 24000.
+    Moving as it played: CABIT, CACOUNT, CADENS, CAROW, FMAMT, PITCH, SQOUT, SQSTEP.
 
 The verdict: The longer, larger, wider Fezverb makes the room feel bigger, while the very slow LFO gently drifts the cutoff for continually changing brightness without altering the patch’s notes or other parts.
 
@@ -2259,6 +2285,7 @@ What FEZ played:
     Main voice: 16 notes in 32 seconds, from C4 to A4; first notes C4 E4 G4 A4 G4 E4 C4 E4 G4 A4 G4 E4; most played E4 x5, G4 x5, C4 x3, A4 x3.
     Mod voice, at each beat of P0: D#1 D#1 D#1 D#1 D#1 D#1 D#1 D#1 D#1 D#1 D#1 D#1.
     Routes: ENV to CUTOFF +3500, CADENS to CUTOFF +12000, CADENS to FOLD +1500, LFO to CUTOFF +3000.
+    Moving as it played: CABIT, CACOUNT, CADENS, CAROW, FMAMT, PITCH, SQOUT, SQSTEP.
 
 The verdict: The mutation now occurs every 96 block runs—sixteen six-note rounds, about 96 seconds at pulser 1’s rate—instead of every 24, so the tune settles four times longer between changes while its notes, scale, and other behaviour remain intact.
 
@@ -2369,6 +2396,8 @@ What FEZ played:
     Pulsers running: P0 at 240 a minute, P1 at 15 a minute.
     Main voice: 8 notes in 32 seconds, from F2 to G3; first notes A2 C3 E3 G3 F2 G#2 D3 F3; most played A2 x1, C3 x1, E3 x1, G3 x1, F2 x1, G#2 x1, D3 x1, F3 x1.
     Routes: ENV to CUTOFF +18000, LFO to DLYTIME +52.
+    Set by the code as it played, as they ended: S3 11520 to 10240.
+    Moving as it played: PITCH.
 
 The verdict: The 0x0404 mask keeps only offbeat steps 2 and 10, reducing the part to two stabs per 16-step cycle—about one every two seconds—with long gaps while leaving the chord voicing, root movement and delay untouched.
 
@@ -2449,6 +2478,7 @@ What FEZ played:
     Main voice: 8 notes in 32 seconds, from E2 to G3; first notes E2 G2 E3 G3 F2 G#2 D3 F3; most played E2 x1, G2 x1, E3 x1, G3 x1, F2 x1, G#2 x1, D3 x1, F3 x1.
     Routes: ENV to CUTOFF +18000, LFO to DLYTIME +52.
     Settings changed: ATK 135 to 1800, FOLD 5000 to 2200, REL 7000 to 10500.
+    Moving as it played: PITCH, S3.
 
 The verdict: The slightly longer attack softens the front, reduced wavefolding eases the grit, and the moderately longer release lets the chord’s body ring a little longer without changing its notes or rhythm.
 
@@ -2530,6 +2560,7 @@ What FEZ played:
     Main voice: 8 notes in 32 seconds, from E2 to G3; first notes E2 G2 E3 G3 F2 G#2 D3 F3; most played E2 x1, G2 x1, E3 x1, G3 x1, F2 x1, G#2 x1, D3 x1, F3 x1.
     Routes: ENV to CUTOFF +18000, LFO to DLYTIME +52.
     Settings changed: DLYFB 22000 to 29000, DLYLP 24000 to 16000, DLYTIME 991 to 8108.
+    Moving as it played: PITCH, S3.
 
 The verdict: DLYTIME 8108 gives repeats about three seconds apart, while the increased feedback makes a longer, progressively quieter trail and the lower DLYLP darkens each return, without changing the notes or rhythm.
 
@@ -2609,6 +2640,7 @@ What FEZ played:
     Main voice: 8 notes in 32 seconds, from E2 to G3; first notes E2 G2 E3 G3 F2 G#2 D3 F3; most played E2 x1, G2 x1, E3 x1, G3 x1, F2 x1, G#2 x1, D3 x1, F3 x1.
     Routes: ENV to CUTOFF +18000, LFO to DLYTIME +52.
     Settings changed: DLYWOB 0 to 1800.
+    Moving as it played: PITCH, S3.
 
 The verdict: A low DLYWOB setting of 1800 adds subtle tape-style drift and flutter to the repeats, complementing the existing slow LFO wobble without changing the notes, rhythm, or other settings.
 
@@ -2689,6 +2721,7 @@ What FEZ played:
     Main voice: 8 notes in 32 seconds, from E2 to G3; first notes E2 G2 E3 G3 F2 G#2 D3 F3; most played E2 x1, G2 x1, E3 x1, G3 x1, F2 x1, G#2 x1, D3 x1, F3 x1.
     Routes: ENV to CUTOFF +18000, LFO to DLYTIME +52.
     Settings changed: DLYFB 29000 to 32200, DLYIN 32767 to 14000.
+    Moving as it played: PITCH, S3.
 
 The verdict: Raising DLYFB to 32200 makes the echoes decay much more slowly into a near-continuous haze, while lowering DLYIN to 14000 feeds new stabs into the loop gently without changing the patch’s notes or rhythm.
 
@@ -2773,6 +2806,7 @@ What FEZ played:
     Main voice: 8 notes in 32 seconds, from E2 to G3; first notes E2 G2 E3 G3 F2 G#2 D3 F3; most played E2 x1, G2 x1, E3 x1, G3 x1, F2 x1, G#2 x1, D3 x1, F3 x1.
     Routes: ENV to CUTOFF +18000, LFO to DLYTIME +52.
     Settings changed: SPRDEC 24000 to 26000, SPRMIX 15000 to 11000, SPRTONE 16384 to 28000, SPRTYPE 0 to 32767, SPRWID 0 to 32767.
+    Moving as it played: PITCH, S3.
 
 The verdict: YES — switching to Fezverb removes the spring boing and adds a 120 ms pre-delay, while full stereo width, a larger/longer room and reduced reverb mix create a wide, shadowy space without obscuring the dry attack.
 
@@ -2859,6 +2893,8 @@ What FEZ played:
     Pulsers running: P0 at 240 a minute, P1 at 15 a minute.
     Main voice: 8 notes in 32 seconds, from E2 to G3; first notes E2 G2 E3 G3 A2 C3 E3 G3; most played E3 x2, G3 x2, E2 x1, G2 x1, A2 x1, C3 x1.
     Routes: ENV to CUTOFF +18000, LFO to DLYTIME +52.
+    Set by the code as it played, as they ended: S3 10240 to 11520.
+    Moving as it played: PITCH.
 
 The verdict: Block 1 now changes root only every eighth pulser-1 firing, so each A–F–G–E root lasts about 32 seconds at 15 pulses/minute, while the stab rhythm and minor-seventh voicing remain unchanged.
 
@@ -2953,6 +2989,7 @@ What FEZ played:
     Mod voice, at each beat of P0: A2 A2 A2 A2 A2 A2 A2 A2 A2 A2 A2 A2.
     Routes: ENV to CUTOFF +18000, LFO to DLYTIME +52.
     Settings changed: MDLVL 0 to 3500, MDPITCH 15360 to 11520.
+    Moving as it played: PITCH.
 
 The verdict: The mod voice now plays a quiet sine-wave drone at the current root, starting on A2 and updating only when block 1 changes the harmony.
 
@@ -3054,6 +3091,7 @@ What FEZ played:
     Main voice: 7 notes in 32 seconds, from A2 to G3; first notes A2 C3 E3 G3 A2 C3 E3; most played A2 x2, C3 x2, E3 x2, G3 x1.
     Mod voice, at each beat of P0: A2 A2 A2 A2 A2 A2 A2 A2 A2 A2 A2 A2.
     Routes: ENV to CUTOFF +18000, LFO to DLYTIME +52.
+    Moving as it played: PITCH.
 
 The verdict: It occasionally omits a stab, then gives only the next stab a modestly higher cutoff and longer release before restoring the original settings, without adding notes or disturbing the rhythm, harmony, or mod voice.
 
@@ -3146,6 +3184,7 @@ What FEZ played:
     Mod voice, at each beat of P0: A2 A2 A2 A2 A2 A2 A2 A2 A2 A2 A2 A2.
     Routes: ENV to CUTOFF +18000, LFO to DLYTIME +52.
     Settings changed: DLYNZ 0 to 500.
+    Moving as it played: PITCH.
 
 The verdict: DLYNZ 500 adds faint hiss only inside the delay repeats, and lowering the master level from 16384 to 15000 slightly reduces the overall volume without changing the notes, rhythm, or tail length.
 
@@ -3253,6 +3292,7 @@ What FEZ played:
     Main voice: 12 notes in 32 seconds, from C2 to C2; first notes C2 C2 C2 C2 C2 C2 C2 C2 C2 C2 C2 C2; most played C2 x12.
     Routes: ENV to CUTOFF +8000.
     Settings changed: ATK 135 to 1200, FMAMT 2500 to 0, FOLD 7000 to 0, REL 12000 to 16000.
+    Set by the code as it played, as they ended: PITCH 15360 to 9216.
 
 The verdict: The wandering pitch and timbre modulation are gone, leaving a repeated low C2 with a clean, rounded sine-like tone, a slightly longer tail, and the original spacious effects.
 
@@ -3642,6 +3682,7 @@ What FEZ played:
     Main voice: 207 notes in 32 seconds, from C1 to C7; first notes C1 C7 C2 C1 C7 C1 G2 C7 C1 F2 C7 C1; most played C1 x79, C7 x71, C2 x19, G2 x19, F2 x19.
     Routes: SLO0 to FOLD +14000, SLO0 to CUTOFF +8000, ENV to CUTOFF +12000.
     Settings changed: BUFMS 2000 to 4000, BWFB 0 to 7000, GFLG0 0 to 1, GFLG1 0 to 1, GFLG2 0 to 1, GFLG3 0 to 1, GFLG4 0 to 1, GFLG5 0 to 1, GFLG6 0 to 1, GFLG7 0 to 1, GLEN0 0 to 140, GLEN1 0 to 190, GLEN2 0 to 240, GLEN3 0 to 170, GLEN4 0 to 290, GLEN5 0 to 210, GLEN6 0 to 320, GLEN7 0 to 260, GLVL0 0 to 12000, GLVL1 0 to 12000, GLVL2 0 to 12000, GLVL3 0 to 12000, GLVL4 0 to 12000, GLVL5 0 to 12000, GLVL6 0 to 12000, GLVL7 0 to 12000, GPOS0 0 to 1200, GPOS1 0 to 3900, GPOS2 0 to 7300, GPOS3 0 to 11200, GPOS4 0 to 15800, GPOS5 0 to 20500, GPOS6 0 to 25500, GPOS7 0 to 30500, GRPUL 0 to 15, GWIN 16000 to 22000, MIXBF 0 to 18000.
+    Moving as it played: CUTOFF, CV0, FMAMT, PITCH, REL, SLO0.
 
 The verdict: It keeps the original polyrhythm intact while recording the post-gate voice and using all four pulsers to fire eight audible, windowed grains from varied positions behind the write head, with feedback and effects output creating the requested smear.
 
@@ -3735,6 +3776,7 @@ What FEZ played:
     Main voice: 207 notes in 32 seconds, from C1 to C7; first notes C1 C7 C2 C1 C7 C1 G2 C7 C1 F2 C7 C1; most played C1 x79, C7 x71, C2 x19, G2 x19, F2 x19.
     Routes: SLO0 to FOLD +14000, SLO0 to CUTOFF +8000, ENV to CUTOFF +12000.
     Settings changed: BWMODE 1 to 0, BWSTAT 1 to 0.
+    Moving as it played: CUTOFF, CV0, FMAMT, GPOS0, GPOS1, GPOS2, GPOS3, GPOS4, GPOS5, GPOS6, GPOS7, PITCH, REL, SLO0.
 
 The verdict: BWMODE 0 freezes the buffer’s write head, and block 3 now repeatedly scatters all eight grains to random positions throughout the frozen recording while preserving the existing notes and modulation.
 
@@ -3890,6 +3932,7 @@ What FEZ played:
     Main voice: 51 notes in 32 seconds, from C1 to C7; first notes C1 C2 C7 G2 F2 C1 C7 C2 C1 C1 G2 C1; most played C1 x22, C7 x11, C2 x6, G2 x6, F2 x6.
     Routes: SLO0 to FOLD +14000, SLO0 to CUTOFF +8000, ENV to CUTOFF +12000.
     Settings changed: PRATE0 360 to 180, PRATE1 270 to 135, PRATE2 215 to 110, PRATE3 155 to 75.
+    Moving as it played: CUTOFF, CV0, FMAMT, GPOS0, GPOS1, GPOS2, GPOS3, GPOS4, GPOS5, GPOS6, GPOS7, PITCH, REL, SLO0.
 
 The verdict: The halved pulser rates and independent random skips make the notes sparser and irregularly timed while preserving each part’s pitches and character.
 
@@ -4026,6 +4069,7 @@ What FEZ played:
     Main voice: 51 notes in 32 seconds, from C1 to C7; first notes C1 C2 C7 G2 F2 C1 C7 C2 C1 C1 G2 C1; most played C1 x22, C7 x11, C2 x6, G2 x6, F2 x6.
     Routes: SLO0 to FOLD +14000, SLO0 to CUTOFF +8000, ENV to CUTOFF +12000.
     Settings changed: GLEN0 140 to 280, GLEN1 190 to 380, GLEN2 240 to 480, GLEN3 170 to 340, GLEN4 290 to 580, GLEN5 210 to 420, GLEN6 320 to 640, GLEN7 260 to 520, GWIN 22000 to 32767.
+    Moving as it played: CUTOFF, CV0, FMAMT, GPOS0, GPOS1, GPOS2, GPOS3, GPOS4, GPOS5, GPOS6, GPOS7, PITCH, REL, SLO0.
 
 The verdict: All eight grain lengths were doubled, and GWIN was raised to maximum for the smoothest Hann fades, giving longer grains with softer edges and no unrelated changes.
 
@@ -4167,6 +4211,7 @@ What FEZ played:
     Main voice: 51 notes in 32 seconds, from C1 to C7; first notes C1 C2 C7 G2 F2 C1 C7 C2 C1 C1 G2 C1; most played C1 x22, C7 x11, C2 x6, G2 x6, F2 x6.
     Routes: SLO0 to FOLD +14000, SLO0 to CUTOFF +8000, ENV to CUTOFF +12000.
     Settings changed: GFLG0 1 to 3, GFLG2 1 to 3, GFLG5 1 to 3, GRATE0 15360 to 18432, GRATE2 15360 to 18432, GRATE5 15360 to 18432.
+    Moving as it played: CUTOFF, CV0, FMAMT, GPOS0, GPOS1, GPOS2, GPOS3, GPOS4, GPOS5, GPOS6, GPOS7, PITCH, REL, SLO0.
 
 The verdict: Three of the eight grain voices now keep REL and add REV (flags 3), while their rates rise from C4 to C5, so a few grains play backwards one octave up without changing the main voice or other grains.
 
@@ -4303,6 +4348,7 @@ What FEZ played:
     Main voice: 51 notes in 32 seconds, from C1 to C7; first notes C1 C2 C7 G2 F2 C1 C7 C2 C1 C1 G2 C1; most played C1 x22, C7 x11, C2 x6, G2 x6, F2 x6.
     Routes: SLO0 to FOLD +14000, SLO0 to CUTOFF +8000, ENV to CUTOFF +12000.
     Settings changed: MIXCX 32767 to 0.
+    Moving as it played: CUTOFF, CV0, FMAMT, GPOS0, GPOS1, GPOS2, GPOS3, GPOS4, GPOS5, GPOS6, GPOS7, PITCH, REL, SLO0.
 
 The verdict: Setting MIXCX to 0 silences the direct oscillator rhythm while leaving the frozen buffer’s grains and the delay/reverb effects audible.
 
@@ -4462,6 +4508,7 @@ What FEZ played:
     Main voice: 51 notes in 32 seconds, from C1 to C7; first notes C1 C2 C7 G2 F2 C1 C7 C2 C1 C1 G2 C1; most played C1 x22, C7 x11, C2 x6, G2 x6, F2 x6.
     Routes: SLO0 to FOLD +14000, SLO0 to CUTOFF +8000, ENV to CUTOFF +12000.
     Settings changed: DLYFB 13000 to 21000, SPRDEC 16000 to 24000, SPRWID 0 to 28000.
+    Moving as it played: CUTOFF, CV0, FMAMT, GPOS0, GPOS1, GPOS2, GPOS3, GPOS4, GPOS5, GPOS6, GPOS7, PITCH, REL, SLO0.
 
 The verdict: The lower cutoffs darken every part, SPRWID adds strong stereo width, and the longer releases together with increased delay feedback and reverb decay let the tails linger without changing the notes or rhythms.
 
@@ -4607,6 +4654,7 @@ What FEZ played:
     Main voice: 80 notes in 32 seconds, from A3 to A4; first notes A3 C4 E4 A4 G4 E4 C4 A3 C4 E4 A4 G4; most played C4 x26, E4 x16, A3 x14, A4 x13, G4 x11.
     Routes: ENV to CUTOFF +12000, SQ to CUTOFF +4000.
     Settings changed: ATK 101 to 500, CUTOFF 17000 to 26000, FMAMT 0 to 9000, MDPITCH 15360 to 20224, MDTRACK 0 to 32767, REL 8000 to 27000.
+    Moving as it played: PITCH, SQEN, SQOUT, SQSTEP.
 
 The verdict: The changes add pitch-tracked, roughly 3:1 FM for a metallic clang, a quick strike and a long, bright release, creating struck-bell-like tones while preserving the original melody and sequencing.
 
@@ -4679,6 +4727,8 @@ What FEZ played:
     Pulsers running: P0 at 300 a minute, P1 at 20 a minute.
     Main voice: 80 notes in 32 seconds, from A3 to D5; first notes A3 D4 G4 D5 A3 D4 G4 D5 A3 D4 G4 D5; most played A3 x15, D4 x15, G4 x15, D5 x14, C5 x11, A4 x5, E4 x4, C4 x1.
     Routes: ENV to CUTOFF +12000, SQ to CUTOFF +4000.
+    Set by the code as it played, as they ended: SQ1 15360 to 15400, SQ2 16384 to 15867, SQ3 17152 to 16389, SQ4 17664 to 17197, SQ5 17152 to 17664, SQ6 16384 to 18472, SQ7 15360 to 18939.
+    Moving as it played: PITCH, SQEN, SQOUT, SQSTEP.
 
 The verdict: The sequencer now plays only A–C–D–E–G across octaves using colour 10’s just-intonation minor pentatonic, while the original clocking and step-mutation behaviour remain active.
 
@@ -4747,6 +4797,7 @@ What FEZ played:
     Main voice: 40 notes in 32 seconds, from A3 to D5; first notes A3 C4 D4 G4 A4 C5 D5 A3 C4 D4 G4 A4; most played A3 x7, D4 x7, G4 x7, C4 x6, D5 x6, A4 x3, E4 x3, C5 x1.
     Routes: ENV to CUTOFF +12000, SQ to CUTOFF +4000.
     Settings changed: PRATE0 300 to 150, REL 27000 to 18000.
+    Moving as it played: PITCH, SQEN, SQOUT, SQSTEP.
 
 The verdict: Halving pulser 0 to 150 slows the sequence, while shortening REL to 18000 lets each strike fade before the next, creating gaps without altering the scale or other parts.
 
@@ -4849,6 +4900,7 @@ What FEZ played:
     Pulsers running: P0 at 150 a minute, P1 at 20 a minute.
     Main voice: 41 notes in 32 seconds, from A3 to G6; first notes G6 A3 D4 G4 D5 A3 D4 G4 C5 D5 A3 D4; most played A3 x7, D4 x7, G4 x7, D5 x7, C5 x6, E4 x3, A4 x3, G6 x1.
     Routes: ENV to CUTOFF +12000, SQ to CUTOFF +4000.
+    Moving as it played: PITCH, SQEN, SQOUT, SQSTEP.
 
 The verdict: The bell logic fires only once immediately—the lone G6—and then never counts down, so no small high bell answers the skipped-step gaps.
 
@@ -4947,6 +4999,7 @@ What FEZ played:
     Mod voice, at each beat of P0: G5 G5 G5 G5 G5 G5 G5 G5 G5 G5 G5 G5.
     Routes: ENV to CUTOFF +12000, SQ to CUTOFF +4000.
     Settings changed: BP2 0 to 1.
+    Moving as it played: PITCH, SQEN, SQOUT, SQSTEP.
 
 The verdict: The answering bell never appears in the gaps: the mod voice simply stays on G5 at each P0 beat instead of playing short, high scale notes only during the sequencer’s silent steps.
 
@@ -5035,6 +5088,7 @@ What FEZ played:
     Main voice: 2 notes in 32 seconds, from D#3 to D#4; first notes D#4 D#3; most played D#4 x1, D#3 x1.
     Routes: ENV to FOLD +8000, LFO to GPOS0 +200.
     Settings changed: PRATE0 70 to 20.
+    Set by the code as it played, as they ended: PITCH 15360 to 13096.
 
 The verdict: The much slower pulser and 50% chance of resting create a sparse, single minor-pentatonic line with substantial gaps, while the original tape-echo character remains intact.
 
@@ -5164,6 +5218,7 @@ What FEZ played:
     Main voice: 2 notes in 32 seconds, from D3 to D4; first notes D4 D3; most played D4 x1, D3 x1.
     Routes: ENV to FOLD +8000, LFO to GPOS0 +200, ENV to PITCH +384.
     Settings changed: ATK 6000 to 9000, CXBLEND 0 to 8192, DRIVE 0 to 3500.
+    Set by the code as it played, as they ended: PITCH 13096 to 12712.
 
 The verdict: The just-intonation colour-10 minor pentatonic is preserved, while each note starts 1.5 semitones flat and the envelope bends it up into tune; the slightly slower attack, added drive and oscillator blend further support the bluesy, vocal feel.
 
@@ -5238,6 +5293,7 @@ What FEZ played:
     Pulsers running: P0 at 20 a minute.
     Main voice: 2 notes in 32 seconds, from D#4 to F4; first notes D#4 F4; most played D#4 x1, F4 x1.
     Routes: ENV to FOLD +8000, LFO to GPOS0 +200, ENV to PITCH +0.
+    Set by the code as it played, as they ended: PITCH 12712 to 16635.
 
 The verdict: Most notes (80%) now arrive cleanly with the original attack, while 20% start three semitones below and use a slower attack to slide upward, leaving the echoes and other modulation unchanged.
 
@@ -5333,6 +5389,7 @@ What FEZ played:
     Pulsers running: P0 at 20 a minute.
     Main voice: 1 notes in 32 seconds, from C4 to C4; first notes C4; most played C4 x1.
     Routes: ENV to FOLD +8000, LFO to GPOS0 +200, ENV to PITCH +768.
+    Set by the code as it played, as they ended: ATK 9000 to 18000, PITCH 16635 to 15400.
 
 The verdict: The occasional branch holds the note with LPG, glides smoothly to another just-intonation colour-10 note and lands exactly on it; the 32-second capture simply did not trigger that random branch.
 
@@ -5623,6 +5680,7 @@ What FEZ played:
     Pulsers running: P0 at 20 a minute.
     Main voice: 1 notes in 32 seconds, from G3 to G3; first notes G3; most played G3 x1.
     Routes: ENV to FOLD +8000, LFO to GPOS0 +20, ENV to PITCH +768, LFO to GPOS1 +40.
+    Set by the code as it played, as they ended: PITCH 15400 to 14120.
 
 The verdict: Both note roots move from C3 to G2, lowering the line by a moderate perfect fourth rather than an extreme octave drop, while the bends, glides, timing, and sound settings remain unchanged.
 
@@ -5737,6 +5795,8 @@ What FEZ played:
     Main voice: 4 notes in 32 seconds, from A#2 to G#3; first notes C3 F3 G#3 A#2; most played C3 x1, F3 x1, G#3 x1, A#2 x1.
     Routes: ENV to FOLD +8000, LFO to GPOS0 +20, ENV to PITCH +0, LFO to GPOS1 +40, SLO0 to PITCH +0.
     Settings changed: TMCHANCE 4096 to 2500, TMLEN 16 to 5, TMOUT 25057 to 3171.
+    Set by the code as it played, as they ended: ATK 18000 to 9000.
+    Moving as it played: PITCH, TMBITS, TMOUT.
 
 The verdict: The near-repeating phrase and rest work, but the last note drops during its very short attack and then rises three semitones through the long release, instead of gently sagging downward.
 
@@ -5852,6 +5912,8 @@ What FEZ played:
     Main voice: 4 notes in 32 seconds, from G2 to A#3; first notes A#3 F3 G2 A#2; most played A#3 x1, F3 x1, G2 x1, A#2 x1.
     Routes: ENV to FOLD +8000, LFO to GPOS0 +20, LFO to GPOS1 +40, ENV to PITCH +0.
     Settings changed: TMCHANCE 4096 to 1200, TMLEN 16 to 5, TMOUT 25057 to 3171, TMPUL 0 to 1.
+    Set by the code as it played, as they ended: ATK 18000 to 9000.
+    Moving as it played: PITCH, TMBITS, TMOUT.
 
 The verdict: The Turing machine advances during the two air steps and closing note, so each eight-step pass samples the five-bit loop at a different rotation and the next phrase changes its melodic order rather than nearly repeating; at 20 pulses/min the 24-second cycle also failed to establish a recurring phrase within the 32-second listen.
 
@@ -5955,6 +6017,7 @@ What FEZ played:
     Pulsers running: P0 at 45 a minute.
     Main voice: 12 notes in 32 seconds, from D#3 to A#4; first notes F4 G3 D#4 A#3 D#3 F4 A#4 G4 C4 C4 D#3 D#3; most played D#3 x3, F4 x2, C4 x2, G3 x1, D#4 x1, A#3 x1, A#4 x1, G4 x1.
     Settings changed: ATK 13495 to 1349, CUTOFF 20000 to 26000, CXBLEND 0 to 32767, CXWAVE 0 to 16384, FOLD 4000 to 0, MIXBF 30000 to 0, REL 27000 to 16000.
+    Moving as it played: PITCH.
 
 The verdict: The grain cloud is silenced, leaving the original minor-pentatonic melody as clean, bright, full-square-wave plucks with a short release and essentially no effects.
 
@@ -6066,6 +6129,7 @@ What FEZ played:
     Pulsers running: P0 at 300 a minute.
     Main voice: 80 notes in 32 seconds, from G3 to C5; first notes C4 D#4 G4 C5 G4 D#4 C4 G3 C4 D#4 G4 C5; most played C4 x20, D#4 x20, G4 x20, C5 x10, G3 x10.
     Settings changed: BP0 9 to 1, BP1 4 to 0, CUTOFF 26000 to 30000, GLVL0 22000 to 0, GLVL1 22000 to 0, GLVL2 22000 to 0, GLVL3 22000 to 0, GLVL4 22000 to 0, GLVL5 22000 to 0, GLVL6 22000 to 0, GLVL7 22000 to 0, GRPUL 2 to 0, PRATE0 45 to 300, REL 16000 to 9000.
+    Moving as it played: PITCH.
 
 The verdict: It plays only 80 notes in 32 seconds—quarter-notes at 150 bpm, or four per bar instead of the requested eight—and its descent ends on G3 rather than returning cleanly to C4.
 
@@ -6166,6 +6230,7 @@ What FEZ played:
     Pulsers running: P0 at 300 a minute.
     Main voice: 80 notes in 32 seconds, from C4 to C5; first notes C4 C#4 G4 C5 A#4 G4 C#4 C4 C4 C#4 G4 C5; most played C4 x20, C#4 x20, G4 x20, C5 x10, A#4 x10.
     Settings changed: BP0 9 to 0, PRATE0 45 to 300, REL 16000 to 7000, SQ1 15872 to 15616, SQ2 16384 to 17152, SQ3 17152 to 18432, SQ4 17664 to 17920, SQ6 16384 to 15616, SQ7 15872 to 15360, SQOUT 15872 to 15360, SQPUL 0 to 1.
+    Moving as it played: PITCH, SQOUT, SQSTEP.
 
 The verdict: The climbing-and-falling C-minor shape is right, but 80 notes in 32 seconds makes each eight-note bar last 3.2 seconds—75 bpm in 4/4, half the requested tempo.
 
@@ -6255,6 +6320,7 @@ What FEZ played:
     Mod voice, at each beat of P0: C4 C4.
     Routes: ENV to CUTOFF +7000, LFO to MDCUT +8000.
     Settings changed: ATK 21592 to 500, REL 32000 to 27000.
+    Set by the code as it played, as they ended: PITCH 15360 to 19205.
 
 The verdict: ATK 500 gives an immediate, pluck-like attack, while REL 27000 lets each gated note ring for roughly 1.4 seconds and decay naturally, without changing the patch’s pitches, timing, or other parts.
 
@@ -6454,6 +6520,7 @@ What FEZ played:
     Main voice: 1 notes in 32 seconds, from A4 to A4; first notes A4; most played A4 x1.
     Mod voice, at each beat of P0: C4 C4.
     Routes: ENV to CUTOFF +7000, LFO to MDCUT +8000.
+    Set by the code as it played, as they ended: PITCH 19205 to 17669.
 
 The verdict: All three blocks now use colour 10 over D2 for D minor pentatonic, while the unchanged 0, 5 and 10 scale-degree offsets preserve the low, middle and high spacing and the timing remains untouched.
 
@@ -6571,6 +6638,7 @@ What FEZ played:
     Main voice: 1 notes in 32 seconds, from A4 to A4; first notes A4; most played A4 x1.
     Mod voice, at each beat of P0: C4 C4.
     Routes: ENV to CUTOFF +7000, LFO to MDCUT +8000.
+    Set by the code as it played, as they ended: CUTOFF 12000 to 20000, FOLD 6500 to 14000, REL 27000 to 32000.
 
 The verdict: The original notes and pulser timing remain intact, while low notes get a shorter release, darker cutoff and less folding, and high notes get a longer release, brighter cutoff and more folding for the requested woody/glassy contrast.
 
@@ -6688,6 +6756,7 @@ What FEZ played:
     Main voice: 2 notes in 32 seconds, from D2 to A4; first notes A4 D2; most played A4 x1, D2 x1.
     Mod voice, at each beat of P0: C4 C4.
     Routes: ENV to CUTOFF +7000, LFO to MDCUT +8000.
+    Set by the code as it played, as they ended: CUTOFF 20000 to 7000, FOLD 14000 to 1500, PITCH 17669 to 9728, REL 32000 to 17000.
 
 The verdict: The note probabilities rise modestly—from 1/2 to 2/3 and from 1/3 to 1/2—while the unrelated pulser rates, pitch choices and other parts stay unchanged, so the plucks remain sparse and irregular; getting only two notes in one random 32-second stretch does not indicate a fault.
 
@@ -6902,6 +6971,7 @@ What FEZ played:
     Main voice: no notes in 32 seconds.
     Routes: ENV to CUTOFF +6000.
     Settings changed: ATK 21592 to 2500, DLYFB 29000 to 10000, DLYMIX 17000 to 6000, DLYTIME 19929 to 1622, MIXBF 16000 to 3000, REL 32000 to 19000.
+    Set by the code as it played, as they ended: DLYIN 22000 to 18232.
 
 The verdict: The shorter envelope and reduced echo suit rounded plucks, but the sparse random triggering was left unchanged and no main-voice notes sounded in 32 seconds, so the patch still does not wake up or reveal a rhythm.
 
@@ -6996,6 +7066,7 @@ What FEZ played:
     Main voice: no notes in 32 seconds.
     Routes: ENV to CUTOFF +6000.
     Settings changed: ATK 21592 to 2000, BWFB 12000 to 0, DLYFB 29000 to 9000, DLYMIX 17000 to 5000, DLYTIME 19929 to 1622, MIXBF 16000 to 0, REL 32000 to 13000.
+    Set by the code as it played, as they ended: DLYIN 22000 to 18232.
 
 The verdict: The shorter envelope and reduced echo are appropriate, but the slow, sparse random triggering was left unchanged, so the 32 seconds without notes means it still fails to produce an audible plucked rhythm.
 

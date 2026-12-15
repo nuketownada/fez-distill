@@ -14,6 +14,7 @@ import held_out  # noqa: E402
 import judge  # noqa: E402
 import patchwriter  # noqa: E402
 import pilot  # noqa: E402
+import review  # noqa: E402
 
 fails = 0
 
@@ -84,6 +85,16 @@ with tempfile.TemporaryDirectory() as out:
     check(third["messages"][2]["content"].startswith("Brighter.") and records[3]["failed tries"] == ["the verdict: It went darker."],
           "at the second try, the second answer is the example, and why the first was not is kept")
     check("No wobble." in records[4]["why"] and "Still none." in records[4]["why"], "both verdicts' reasons are kept")
+
+    # review: every answer the verdict saw, each in its setting, rebuilt from the run's files
+    seen = review.items(out)
+    check([(i["line"], i["kept"]) for i in seen] == [("turn the filter down a lot", True), ("play C4 on every beat", True),
+                                                      ("brighter", True), ("wobble", False), ("wobble", False)],
+          "the kept answers and both turned-down ones, in order")
+    check(seen[0]["patch"] == patchwriter.BLANK and "reg CUTOFF 7000" in seen[1]["patch"], "each with the patch it started from")
+    check(seen[3]["reason"] == "No wobble." and seen[4]["changes"] == "reg CUTOFF 20000\n", "a turned-down answer's changes and reason")
+    page = open(review.write_review(out)).read()
+    check(page.count("Your view:") == 5 and "turned down" in page and "What FEZ played:" in page, "review.md shows each one")
 
 # judge.account: what FEZ played, in words
 before = patchwriter.play(patchwriter.BLANK, "")

@@ -82,10 +82,11 @@ speed, direction or amount, a part that stopped or changed that should not have,
 Answer with YES or NO on the first line, then one sentence saying why."""
 
 
-def verdict(client, line, patch, result, before_report, manual):
-    """(kept, the reason, cost, seconds): the teacher, thinking hard, judges an answer by what FEZ played."""
+def verdict(client, line, patch, result, before_report, manual, effort="high"):
+    """(kept, the reason, cost, seconds): the teacher, thinking hard (unless told otherwise), judges an answer by what FEZ
+    played. `result` needs only the changes and what FEZ played with them (write_changes's "changes" and "played")."""
     ask = ASK.format(line=line, patch=patch.strip(), changes=(result["changes"] or "").strip(), seconds=cases.SECONDS,
                      account=account(result["played"], before_report))
-    text, cost, seconds = teacher.ask(client, SYSTEM + "\n\n<manual>\n" + manual + "\n</manual>", ask, "high")
+    text, cost, seconds = teacher.ask(client, SYSTEM + "\n\n<manual>\n" + manual + "\n</manual>", ask, effort)
     first, _, rest = text.strip().partition("\n")
     return first.strip().upper().startswith("YES"), rest.strip() or first.strip(), cost, seconds

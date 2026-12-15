@@ -56,6 +56,8 @@ def items(directory):
         elif "answers" in record:                                 # turned down: each answer tried, with the verdict's reason
             reasons = record["why"].split(" / ")
             for answer, reason in zip(record["answers"], reasons):
+                if not reason.startswith("the verdict: "):        # FEZ would not take it: nothing played, no verdict seen
+                    continue
                 out.append({**base, "chosen": chosen, "answer": answer, "changes": patchwriter.parse_answer(answer)[1],
                             "kept": False, "reason": reason.removeprefix("the verdict: ")})
     return out

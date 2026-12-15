@@ -42,6 +42,13 @@ The models are asked through OpenRouter: `ANTHROPIC_BASE_URL=https://openrouter.
 
 ## Status
 
+**The training set (15 Dec 2026, `training/`)**: 100 examples, 89 to train on and 11 to validate with, from the pilot and a
+second run (`data/run-2026-12-15b/`: 8 scripts, 35 kept of 40 lines, $2.73, 7.8 cents a kept example), whose verdicts were
+shown the fuller account of what FEZ played. Of its 5 lines turned down, each for a fault FEZ played plainly: a block too
+long for FEZ (130 slots of 128), a pulser never wired to its block, notes silenced where softer was asked for. Each run has a
+`review.md` for a person to mark. All the data so far cost about $8.90, of the $25 the pilot was given.
+
+
 **The pilot (15 Dec 2026, `data/pilot-2026-12-15/`)**: 12 scripts, 93 lines written, 70 tried, **65 kept**, for $4.02 (6.2
 cents a kept example) in 46 minutes. Kimi K3.1 Pro on BaseTen: the director and the verdicts at high effort, the answers at
 low.

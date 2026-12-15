@@ -32,8 +32,9 @@ SCRIPT = ["turn the filter down a lot", TEST_LINE, "play C4 on every beat", "bri
 ANSWERS = {"turn the filter down a lot": ["Darker.\n```\nreg CUTOFF 7000\n```"],
            "play C4 on every beat": ["C4 each beat.\n```\npulser 0 on 1 rate 120\nreg BP0 1\nblock 0\n> C4 PITCH !\n> 1 GATE !\n```"],
            "brighter": ["Brighter?\n```\nreg CUTOFF 2000\n```", "Brighter.\n```\nreg CUTOFF 20000\n```"],
-           "wobble": ["Down.\n```\nreg CUTOFF 3000\n```", "Up.\n```\nreg CUTOFF 20000\n```"]}
-VERDICTS = {"brighter": ["NO\nIt went darker.", "YES\nBrighter."], "wobble": ["NO\nNo wobble.", "NO\nStill none."]}
+           # wobble: first an answer FEZ will not take, twice (FEZ's complaint goes back once), then one the verdict turns down
+           "wobble": ["Bad.\n```\nreg NOSUCH 1\n```", "Bad again.\n```\nreg NOSUCH 2\n```", "Up.\n```\nreg CUTOFF 20000\n```"]}
+VERDICTS = {"brighter": ["NO\nIt went darker.", "YES\nBrighter."], "wobble": ["NO\nNo wobble."]}
 
 
 class Teacher:
@@ -51,7 +52,8 @@ class Teacher:
             line = said.split('The player said: "', 1)[1].split('"', 1)[0]
             text = VERDICTS[line].pop(0) if line in VERDICTS else "YES\nIt does what was asked."
         else:
-            line = said.rsplit('The player said: "', 1)[1].rstrip('"')
+            first = request["messages"][0]["content"]     # (the request; after FEZ's complaint, the last is that)
+            line = first.rsplit('The player said: "', 1)[1].rstrip('"')
             text = ANSWERS[line].pop(0)
         usage = Obj(input_tokens=1, output_tokens=1, cache_creation_input_tokens=0, cache_read_input_tokens=0)
         return Obj(stop_reason="end_turn", usage=usage, content=[Obj(type="text", text=text)])
@@ -85,17 +87,17 @@ with tempfile.TemporaryDirectory() as out:
     check(second["messages"][2]["content"].startswith("C4 each beat."), "the answer as the teacher wrote it")
     check(third["messages"][2]["content"].startswith("Brighter.") and records[3]["failed tries"] == ["the verdict: It went darker."],
           "at the second try, the second answer is the example, and why the first was not is kept")
-    check("No wobble." in records[4]["why"] and "Still none." in records[4]["why"], "both verdicts' reasons are kept")
+    check("NOSUCH" in records[4]["why"] and "No wobble." in records[4]["why"], "both reasons are kept, FEZ's and the verdict's")
 
     # review: every answer the verdict saw, each in its setting, rebuilt from the run's files
     seen = review.items(out)
     check([(i["line"], i["kept"]) for i in seen] == [("turn the filter down a lot", True), ("play C4 on every beat", True),
-                                                      ("brighter", True), ("wobble", False), ("wobble", False)],
-          "the kept answers and both turned-down ones, in order")
+                                                      ("brighter", True), ("wobble", False)],
+          "the kept answers and the one the verdict turned down, in order (not the one FEZ would not take)")
     check(seen[0]["patch"] == patchwriter.BLANK and "reg CUTOFF 7000" in seen[1]["patch"], "each with the patch it started from")
-    check(seen[3]["reason"] == "No wobble." and seen[4]["changes"] == "reg CUTOFF 20000\n", "a turned-down answer's changes and reason")
+    check(seen[3]["reason"] == "No wobble." and seen[3]["changes"] == "reg CUTOFF 20000\n", "a turned-down answer's changes and reason")
     page = open(review.write_review(out)).read()
-    check(page.count("Your view:") == 5 and "turned down" in page and "What FEZ played:" in page, "review.md shows each one")
+    check(page.count("Your view:") == 4 and "turned down" in page and "What FEZ played:" in page, "review.md shows each one")
 
     # dataset: the kept examples, split by whole scripts (one script here: all of it to train on)
     pilot.summary(run)

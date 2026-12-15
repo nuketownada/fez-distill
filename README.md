@@ -62,3 +62,12 @@ low.
 - **The verdict is the dearest step**, half the money and most of the time. At this rate 2,000 examples would cost about
   $125; OpenRouter's batches (about half price) and a cheaper verdict could bring that down.
 - **Not yet known: how often the verdict passes an answer that is wrong.** It has only been seen to turn down wrong ones.
+- **A verdict at low effort** (`rejudge.py`, `rejudge-low.jsonl`) agreed with the high one on 71 of the 75 answers, but would
+  have kept 3 of the 10 the high one turned down, at least two of them plainly wrong (an arpeggio at half the tempo asked for,
+  which it called 150 BPM; a line after which no note sounded). It cost $1.25 to the high one's $1.93: most of a verdict's
+  cost is reading the manual from the cache, whatever the effort. So the verdict stays at high effort; batches are the way to
+  save.
+- **What the verdict is shown** missed what a block set as it played when no pulser ran it (a drone opened by a block run once
+  with RUN): fez-play notes a moment only when a pulser fires or a note starts. 24 of the 75 answers set something so. The
+  account (judge.account) now adds the settings the patch ends with; the pilot's verdicts were made without it, review.md
+  shows it.

@@ -37,4 +37,6 @@ The trained model is scored as the baseline was, on Signi, without the manual, a
     # in fez-xr: nix develop .#blocks, llama-server with the base model and --lora
     ANTHROPIC_BASE_URL=http://localhost:8080 ANTHROPIC_API_KEY=local python3 blocks/eval.py --models qwen::quick --no-manual
 
-and the untrained model the same way first, for the "before" that is fair to it.
+and the untrained model the same way first, for the "before" that is fair to it: **5 of 27** (15 Dec 2026; fez-xr's
+`blocks/results/2026-12-15-0320.md`), mostly words FEZ does not have (IF, RAND, ADD, PULSE). With the manual and thinking it
+got 18, at about a minute a request; Opus, with the manual, 81 of 81 over three trials.

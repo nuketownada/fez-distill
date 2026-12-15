@@ -120,7 +120,9 @@ def play_script(run, client, theme, manual):
         run.write("examples.jsonl", example(line, patch, chosen, result))
         run.kept += 1
         run.line({**record, "why": reason, "example": run.kept, "tries": len(tries) + 1, "attempts": result["attempts"],
-                  "failed tries": [w for _, w in tries]}, "kept" if not tries else "kept at the second try")
+                  "failed tries": [w for _, w in tries],
+                  "calls": result["calls"]},        # who served the kept answer, how much of it from the cache, its cost and time
+                 "kept" if not tries else "kept at the second try")
         changed = result["played"].get("changed") or []
         patch, chosen = result["played"]["patch"], (changed[0] if changed else chosen)
 

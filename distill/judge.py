@@ -1,20 +1,15 @@
-"""Which answers are kept: the two answers to a line must play alike, and the teacher, shown what FEZ played, must find
-nothing wrong.
+"""Which answers are kept: the teacher, shown what FEZ played, must find nothing wrong with them.
 
 FEZ itself has already said whether an answer can be taken (it compiles, it is a patch, no block faults when it runs: in
-patchwriter.write_changes). What it cannot say is whether the music is what was asked for, and that is where the open
-models' mistakes were (fez-xr's blocks/README.md: a climb a semitone high, a kick whose pitch rises). Two checks for that:
+patchwriter.write_changes). What it cannot say is whether the music is what was asked for, and that is where the open models' mistakes were (fez-xr's
+blocks/README.md: a climb a semitone high, a kick whose pitch rises). So the teacher is asked again, thinking hard, with what
+FEZ played put in words (account), to look for a reason the answer is wrong (verdict).
 
-  alike      the teacher answers each line twice; both must play alike, by a rough sketch of what is heard (which pulsers
-             run and how fast, the routes and which way they go, how many notes, which pitch classes in which octaves,
-             which registers moved and which way). Two right answers can differ in their code but should play alike; a
-             mistake the teacher makes once in a while seldom comes out the same twice.
-  verdict    the teacher again, thinking hard and given what FEZ played in words, looks for a reason the answer is wrong.
+Two answers to the same line are not asked to agree: for an open request two good answers differ ("gather them into a
+little tune": one used the step sequencer, the other a block choosing notes in just intonation; 15 Dec 2026).
 
 What FEZ played comes from fez-play, read with fez-xr's cases.Playing, the same reading its checks use.
 """
-
-import math
 
 import cases                  # fez-xr's blocks/cases.py
 import teacher
@@ -59,26 +54,6 @@ def account(report, before_report):
     if report.get("faults"):
         lines.append("Faults: " + "; ".join(f"block {blk}: {why}" for blk, why in report["faults"]) + ".")
     return "\n".join(lines)
-
-
-def sketch(report, before_report):
-    """A rough sketch of what is heard, alike for two answers that do the same thing (see the top)."""
-    p, b = cases.Playing(report), cases.Playing(before_report)
-    pitches = p.pitches()
-    return (tuple((on, rate) for on, rate in p.pulsers),
-            frozenset((s, d, w > 0) for (s, d), w in p.routes.items()),
-            round(2 * math.log2(1 + len(pitches))),                          # how many notes, to within about half again
-            frozenset(cases.pitch_class(x) for x in pitches),
-            frozenset(round(x / cases.SEMITONE) // 12 for x in pitches),     # which octaves
-            frozenset((k, (a or 0) < v) for k, (a, v) in moved(p, b).items()))
-
-
-def alike(first, second, before_report):
-    """Whether two answers (write_changes's results) play alike, and if not, what differs, in a few words."""
-    one, two = sketch(first["played"], before_report), sketch(second["played"], before_report)
-    parts = ["pulsers", "routes", "number of notes", "pitch classes", "octaves", "settings"]
-    differ = [name for name, a, b in zip(parts, one, two) if a != b]
-    return not differ, ", ".join(differ)
 
 
 SYSTEM = """\

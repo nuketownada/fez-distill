@@ -26,10 +26,12 @@ def check(ok, what):
 
 
 TEST_LINE = cases.CASES[0]["request"]
-SCRIPT = ["turn the filter down a lot", TEST_LINE, "play C4 on every beat", "wobble"]
-ANSWERS = {"turn the filter down a lot": ["Darker.\n```\nreg CUTOFF 7000\n```"] * 2,
-           "play C4 on every beat": ["C4 each beat.\n```\npulser 0 on 1 rate 120\nreg BP0 1\nblock 0\n> C4 PITCH !\n> 1 GATE !\n```"] * 2,
-           "wobble": ["Down.\n```\nreg CUTOFF 3000\n```", "Up.\n```\nreg CUTOFF 20000\n```"]}   # (two that do not play alike)
+SCRIPT = ["turn the filter down a lot", TEST_LINE, "play C4 on every beat", "brighter", "wobble", "never asked"]
+ANSWERS = {"turn the filter down a lot": ["Darker.\n```\nreg CUTOFF 7000\n```"],
+           "play C4 on every beat": ["C4 each beat.\n```\npulser 0 on 1 rate 120\nreg BP0 1\nblock 0\n> C4 PITCH !\n> 1 GATE !\n```"],
+           "brighter": ["Brighter?\n```\nreg CUTOFF 2000\n```", "Brighter.\n```\nreg CUTOFF 20000\n```"],
+           "wobble": ["Down.\n```\nreg CUTOFF 3000\n```", "Up.\n```\nreg CUTOFF 20000\n```"]}
+VERDICTS = {"brighter": ["NO\nIt went darker.", "YES\nBrighter."], "wobble": ["NO\nNo wobble.", "NO\nStill none."]}
 
 
 class Teacher:
@@ -44,7 +46,8 @@ class Teacher:
         if system.startswith(director.SYSTEM):
             text = "```json\n" + json.dumps(SCRIPT) + "\n```"
         elif system.startswith(judge.SYSTEM):
-            text = "YES\nIt does what was asked."
+            line = said.split('The player said: "', 1)[1].split('"', 1)[0]
+            text = VERDICTS[line].pop(0) if line in VERDICTS else "YES\nIt does what was asked."
         else:
             line = said.rsplit('The player said: "', 1)[1].rstrip('"')
             text = ANSWERS[line].pop(0)
@@ -67,17 +70,20 @@ with tempfile.TemporaryDirectory() as out:
     pilot.play_script(run, Teacher(), theme, "the manual")
     records = [json.loads(x) for x in open(os.path.join(out, "lines.jsonl"))]
     examples = [json.loads(x) for x in open(os.path.join(out, "examples.jsonl"))]
-    check([r["outcome"] for r in records] == ["kept", "too close to the test", "kept", "the two answers differ"],
-          "kept, passed over as the test's, kept, and the two answers that differ end the script")
-    check(len(examples) == 2 and run.kept == 2, "the two kept lines are the examples")
-    first, second = examples
+    check([r["outcome"] for r in records] == ["kept", "too close to the test", "kept", "kept at the second try",
+                                              "the verdict found a fault"],
+          "kept, passed over as the test's, kept, kept at the second try, and a line failed twice ends the script")
+    check(len(examples) == 3 and run.kept == 3, "the three kept lines are the examples")
+    first, second, third = examples
     check([m["role"] for m in first["messages"]] == ["system", "user", "assistant"]
           and first["messages"][0]["content"] == patchwriter.INSTRUCTIONS, "each example: the instructions, without the manual")
     check(first["messages"][1]["content"] == patchwriter.request_text("turn the filter down a lot", patchwriter.BLANK, 0),
           "the request exactly as the headset words it")
     check("reg CUTOFF 7000" in second["messages"][1]["content"], "the next line starts from the patch the last one left")
     check(second["messages"][2]["content"].startswith("C4 each beat."), "the answer as the teacher wrote it")
-    check("CUTOFF" in records[3]["why"] or "settings" in records[3]["why"], "what differs is said")
+    check(third["messages"][2]["content"].startswith("Brighter.") and records[3]["failed tries"] == ["the verdict: It went darker."],
+          "at the second try, the second answer is the example, and why the first was not is kept")
+    check("No wobble." in records[4]["why"] and "Still none." in records[4]["why"], "both verdicts' reasons are kept")
 
 # judge.account: what FEZ played, in words
 before = patchwriter.play(patchwriter.BLANK, "")

@@ -7,11 +7,13 @@ For each theme (themes.py), in order:
   1) the director writes a script: what a player says, line by line, building a piece (director.py)
   2) each line in turn, from the patch the last kept line left (the script's start patch for the first):
        a) a line too like the test's is passed over (held_out.py); the chain goes on from the same patch
-       b) the teacher answers it twice, as the headset would ask (teacher.answer); FEZ must take both (they compile, and no
+       b) the teacher answers it, as the headset would ask (teacher.answer); FEZ must take the answer (it compiles, and no
           block faults when it runs)
-       c) the two must play alike, and the teacher, shown what FEZ played, must find nothing wrong (judge.py)
-       d) kept: the first answer is a training example, and the patch it leaves is where the next line starts
-     A line that fails b) or c) ends its script there: the lines after it were written for a piece that went another way.
+       c) the teacher, thinking hard and shown what FEZ played, must find nothing wrong with it (judge.verdict)
+       d) kept: the answer is a training example, and the patch it leaves is where the next line starts
+     If b) or c) fails, the line is answered once more, afresh. Two answers that both fail end the script: the lines after
+     it were written for a piece that went another way. (Answers are not asked to agree: for "gather them into a little
+     tune" two good answers write different tunes, one with the step sequencer and one with a block. Seen 15 Dec 2026.)
   3) stop when the budget is spent (checked before each request, so it may go over by one request's cost).
 
 Written to the output directory (data/pilot-DATE by default), as it goes:
@@ -33,6 +35,9 @@ import patchwriter
 import starts
 import teacher
 import themes
+
+
+TRIES = 2          # answers asked for a line before its script ends: the second is a second chance, not a cross-check
 
 
 def taken(result):
@@ -95,32 +100,29 @@ def play_script(run, client, theme, manual):
             run.line({**record, "why": f"{share:.0%} of its words are the test's: {test}"}, "too close to the test")
             continue
         before = patchwriter.play(patch, "")
-        answers, why = [], None
-        for _ in range(2):
+        tries = []                                  # (the answer, why it was not kept) for each try
+        for _ in range(TRIES):
             result = teacher.answer(client, line, patch, chosen, manual)
             run.spend("answers", result["usage"]["cost"], result["seconds"])
-            answers.append(result)
             why = taken(result)
-            if why:
+            if not why:
+                good, reason, cost, seconds = judge.verdict(client, line, patch, result, before, manual)
+                run.spend("verdicts", cost, seconds)
+                why = None if good else "the verdict: " + reason
+            if not why:
                 break
+            tries.append((result["answer"], why))
         if why:
-            run.line({**record, "why": why, "answers": [a["answer"] for a in answers]}, "FEZ would not take it")
+            judged = any(w.startswith("the verdict") for _, w in tries)     # (else FEZ itself would not take either)
+            run.line({**record, "why": " / ".join(w for _, w in tries), "answers": [a for a, _ in tries]},
+                     "the verdict found a fault" if judged else "FEZ would not take it")
             return
-        same, differ = judge.alike(answers[0], answers[1], before)
-        if not same:
-            run.line({**record, "why": f"the two answers differ in {differ}", "answers": [a["answer"] for a in answers]},
-                     "the two answers differ")
-            return
-        good, reason, cost, seconds = judge.verdict(client, line, patch, answers[0], before, manual)
-        run.spend("verdicts", cost, seconds)
-        if not good:
-            run.line({**record, "why": reason, "answers": [answers[0]["answer"]]}, "the verdict found a fault")
-            return
-        run.write("examples.jsonl", example(line, patch, chosen, answers[0]))
+        run.write("examples.jsonl", example(line, patch, chosen, result))
         run.kept += 1
-        run.line({**record, "why": reason, "example": run.kept, "attempts": answers[0]["attempts"]}, "kept")
-        changed = answers[0]["played"].get("changed") or []
-        patch, chosen = answers[0]["played"]["patch"], (changed[0] if changed else chosen)
+        run.line({**record, "why": reason, "example": run.kept, "tries": len(tries) + 1, "attempts": result["attempts"],
+                  "failed tries": [w for _, w in tries]}, "kept" if not tries else "kept at the second try")
+        changed = result["played"].get("changed") or []
+        patch, chosen = result["played"]["patch"], (changed[0] if changed else chosen)
 
 
 def summary(run):

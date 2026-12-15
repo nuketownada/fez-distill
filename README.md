@@ -42,4 +42,23 @@ The models are asked through OpenRouter: `ANTHROPIC_BASE_URL=https://openrouter.
 
 ## Status
 
-Set up on 15 Dec 2026; nothing generated yet.
+**The pilot (15 Dec 2026, `data/pilot-2026-12-15/`)**: 12 scripts, 93 lines written, 70 tried, **65 kept**, for $4.02 (6.2
+cents a kept example) in 46 minutes. Kimi K3.1 Pro on BaseTen: the director and the verdicts at high effort, the answers at
+low.
+
+| step | cost | time asking |
+|---|---|---|
+| director (12 scripts) | $0.71 | 5 min |
+| answers | $1.38 | 13 min |
+| verdicts | $1.93 | 29 min |
+
+- FEZ took every answer (its complaint goes back once, inside the answer); **the verdict turned down 5 lines**, each for a
+  real fault it could name from what FEZ played: a Lorenz route that moved no pitch (all 29 notes C4), a bell that sounded
+  once, a last note that rose where it was to sag, an arpeggio at half the tempo asked for, and notes that never played. Two
+  more lines were kept at the second try. A line turned down twice ends its script, so 23 lines were never tried.
+- None of the lines came close to the test's: the director, told to stay off the dance-track build, did.
+- An answer read the manual from the cache 65 times in 66, at 1.6 cents; the one that did not cost 9.1 cents. 39 of the 66
+  went through Josh's own Baseten key, the rest through OpenRouter's credits.
+- **The verdict is the dearest step**, half the money and most of the time. At this rate 2,000 examples would cost about
+  $125; OpenRouter's batches (about half price) and a cheaper verdict could bring that down.
+- **Not yet known: how often the verdict passes an answer that is wrong.** It has only been seen to turn down wrong ones.

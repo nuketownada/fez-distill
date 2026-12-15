@@ -14,6 +14,7 @@ What FEZ played comes from fez-play, read with fez-xr's cases.Playing, the same 
 import cases                  # fez-xr's blocks/cases.py
 import teacher
 
+SETTLED = 3        # a register that changed at no more than this many moments is a setting; more, and it is moving
 NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
 
 
@@ -21,6 +22,16 @@ def note_name(pitch):
     """FEZ's 8.8 pitch (256 to a semitone, C4 = 15360) as a note name: 15360 is C4."""
     semitone = round(pitch / cases.SEMITONE)
     return f"{NAMES[semitone % 12]}{semitone // 12 - 1}"
+
+
+def settings_in(patch):
+    """{register: value} from a patch file's reg lines."""
+    out = {}
+    for line in patch.splitlines():
+        parts = line.split()
+        if len(parts) == 3 and parts[0] == "reg" and parts[2].lstrip("-").isdigit():
+            out[parts[1]] = int(parts[2])
+    return out
 
 
 def moved(playing, before):
@@ -51,6 +62,22 @@ def account(report, before_report):
     changes = moved(p, b)
     if changes:
         lines.append("Settings changed: " + ", ".join(f"{k} {a} to {v}" for k, (a, v) in sorted(changes.items())) + ".")
+    # What the code itself set while it played: a block run once with RUN (a drone that opens the gate) makes no step, as
+    # fez-play notes a moment only when a pulser fires or a note starts, but the patch as it ends has it. Registers that end
+    # other than they began are listed with their values, unless they kept moving (counters, a pitch from note to note),
+    # which are named only.
+    moves = {}
+    for step in report["steps"]:
+        for k in step["regs"]:
+            moves[k] = moves.get(k, 0) + 1
+    ended = {k: (p.start.get(k), v) for k, v in settings_in(report["patch"]).items() if p.start.get(k) != v}
+    settled = {k: av for k, av in ended.items() if moves.get(k, 0) <= SETTLED}
+    moving = sorted(k for k, n in moves.items() if n > SETTLED)
+    if settled:
+        lines.append("Set by the code as it played, as they ended: "
+                     + ", ".join(f"{k} {a} to {v}" for k, (a, v) in sorted(settled.items())) + ".")
+    if moving:
+        lines.append("Moving as it played: " + ", ".join(moving) + ".")
     if report.get("faults"):
         lines.append("Faults: " + "; ".join(f"block {blk}: {why}" for blk, why in report["faults"]) + ".")
     return "\n".join(lines)

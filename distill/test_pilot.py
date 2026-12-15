@@ -101,6 +101,8 @@ before = patchwriter.play(patchwriter.BLANK, "")
 after = patchwriter.play(patchwriter.BLANK, "pulser 0 on 1 rate 120\nreg BP0 1\nreg CUTOFF 7000\nblock 0\n> C4 PITCH !\n> 1 GATE !\n")
 said = judge.account(after, before)
 check("P0 at 120 a minute" in said and "C4" in said and "CUTOFF" in said, "the account names the pulser, the notes and the settings")
+drone = patchwriter.play(patchwriter.BLANK, "reg RUN 0\nblock 0\n> A2 PITCH !\n> 32767 LPG !\n")
+check("LPG 0 to 32767" in judge.account(drone, before), "a block run once, with no pulser, shows in what it set")
 check(judge.note_name(15360) == "C4" and judge.note_name(15360 + 256 * 13) == "C#5", "note names as FEZ's pitches")
 
 print(f"{fails} pilot test(s) failed" if fails else "pilot tests ok")
